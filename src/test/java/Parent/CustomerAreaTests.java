@@ -16,8 +16,6 @@ public class CustomerAreaTests {
 
     @BeforeMethod
 
-
-
     public void Preconditions() throws InterruptedException {
         // ----------------To Remove The Unsafe Password Message, ya Dooooooc. --------------------------------
         ChromeOptions options = new ChromeOptions();
@@ -29,8 +27,8 @@ public class CustomerAreaTests {
         d.navigate().to("https://practicesoftwaretesting.com/auth/login");
         Thread.sleep(3000);
 
-        d.findElement(By.id("email")).sendKeys("Y@gmail.com");
-        d.findElement(By.id("password")).sendKeys("Youssef@123456789123456789");
+        d.findElement(By.id("email")).sendKeys("customer7@practicesoftwaretesting.com");
+        d.findElement(By.id("password")).sendKeys("Ss12Ss12@#");
         d.findElement(By.cssSelector("[data-test='login-submit']")).click();
         Thread.sleep(3000);
 

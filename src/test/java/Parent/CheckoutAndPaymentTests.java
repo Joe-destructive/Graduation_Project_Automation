@@ -24,9 +24,9 @@ public class CheckoutAndPaymentTests {
         d.navigate().to("https://practicesoftwaretesting.com/auth/login");
         Thread.sleep(5000);          // wait for the login page to load
 
-        d.findElement(By.id("email")).sendKeys("Y@gmail.com");
+        d.findElement(By.id("email")).sendKeys("customer7@practicesoftwaretesting.com");
         Thread.sleep(1000);
-        d.findElement(By.id("password")).sendKeys("Youssef@123456789123456789");
+        d.findElement(By.id("password")).sendKeys("Ss12Ss12@#");
         Thread.sleep(1000);
         Thread.sleep(1000);
         d.findElement(By.cssSelector("[data-test='login-submit']")).click();
@@ -143,8 +143,12 @@ public class CheckoutAndPaymentTests {
                 "Discount was not displayed for Regular + Rental products");
 
         // click the red X in the Excavator row
-        d.findElement(By.xpath("//tr[.//span[contains(text(),'Excavator')]]//a[contains(@class,'btn-danger')]")).click();
+        d.findElement(By.xpath("//tr[.//td[contains(normalize-space(.),'Excavator')]]//a[contains(@class,'btn-danger')]")).click();
         Thread.sleep(10000);
+
+        // the Excavator row itself must be gone
+        Assert.assertEquals(d.findElements(By.xpath("//tr[.//td[contains(normalize-space(.),'Excavator')]]")).size(), 0,
+                "The Excavator row is still in the cart after removing it");
 
         // discount row must disappear
         Assert.assertEquals(d.findElements(By.cssSelector("[data-test='cart-discount']")).size(), 0,

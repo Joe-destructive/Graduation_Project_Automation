@@ -95,9 +95,9 @@ public class CustomerArea_Integration {
     public void Login() throws InterruptedException {
         d.navigate().to("https://practicesoftwaretesting.com/auth/login");
         Thread.sleep(3000);
-        d.findElement(By.id("email")).sendKeys("customer@practicesoftwaretesting.com");
+        d.findElement(By.id("email")).sendKeys("customer7@practicesoftwaretesting.com");
         Thread.sleep(1000);
-        d.findElement(By.id("password")).sendKeys("welcome01");
+        d.findElement(By.id("password")).sendKeys("Ss12Ss12@#");
         Thread.sleep(1000);
         d.findElement(By.cssSelector("[data-test='login-submit']")).click();
         Thread.sleep(4000);

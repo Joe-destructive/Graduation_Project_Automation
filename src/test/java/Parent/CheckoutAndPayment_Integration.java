@@ -245,9 +245,9 @@ public class CheckoutAndPayment_Integration {
     public void Login() throws InterruptedException {
         d.navigate().to("https://practicesoftwaretesting.com/auth/login");
         Thread.sleep(3000);
-        d.findElement(By.id("email")).sendKeys("customer1@practicesoftwaretesting.com");
+        d.findElement(By.id("email")).sendKeys("customer7@practicesoftwaretesting.com");
         Thread.sleep(1000);
-        d.findElement(By.id("password")).sendKeys("AbCdFgHi01@$");
+        d.findElement(By.id("password")).sendKeys("Ss12Ss12@#");
         Thread.sleep(1000);
         d.findElement(By.cssSelector("[data-test='login-submit']")).click();
         Thread.sleep(3000);
@@ -314,12 +314,5 @@ public class CheckoutAndPayment_Integration {
     public void End() {
         d.quit();
     }
-
-    // assert.assertTrue (Condition is true ?, message);
-    // assert.assertFalse (Condition is false ?, message);
-    // assert.assertEquals (ExpectedResult, equals ActualResult ?, message);
-    // assert.assertNotEquals (ExpectedResult, Not equals ActualResult ?, message);
-
-    // TODO: Bug report + Summary report
 
 }
