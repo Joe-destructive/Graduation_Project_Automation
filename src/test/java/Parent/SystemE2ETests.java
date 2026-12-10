@@ -60,10 +60,18 @@ public class SystemE2ETests {
         Thread.sleep(3000);
         d.findElement(By.id("payment-method")).sendKeys("Cash on Delivery");
         Thread.sleep(2000);
+
+        // The site shows "Check payment" first. The same button becomes "Confirm" once the payment has
+        // been checked, and the order is placed only on that second click.
         d.findElement(By.cssSelector("[data-test='finish']")).click();
         Thread.sleep(3000);
         Assert.assertEquals(d.findElement(By.cssSelector("[data-test='payment-success-message']")).getText(),
-                "Payment was successful", "The order was not completed after paying with Cash on Delivery");
+                "Payment was successful", "The payment was not successful after paying with Cash on Delivery");
+
+        d.findElement(By.cssSelector("[data-test='finish']")).click();
+        Thread.sleep(3000);
+        Assert.assertTrue(d.findElement(By.id("order-confirmation")).isDisplayed(),
+                "The order was not completed after paying with Cash on Delivery");
     }
 
     @Test
